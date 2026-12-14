@@ -38,7 +38,11 @@
           src = self;
 
           cargoLock.lockFile = ./Cargo.lock;
-          nativeBuildInputs = [ makeWrapper ];
+          nativeBuildInputs = [
+            makeWrapper
+            pkg-config
+          ];
+          buildInputs = [ aws-lc ];
           nativeCheckInputs = [ git ];
 
           postInstall = ''
